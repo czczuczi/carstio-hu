@@ -1,0 +1,35 @@
+<div class="mb-3" data-controller="car-catalog"
+     data-car-catalog-url-value="{{ path('app_car_catalog_model') }}"
+     data-car-catalog-token-value="{{ csrf_token('car-catalog-model') }}"
+     data-car-catalog-select-id-value="{{ form.model.vars.id }}"
+     data-car-catalog-invalid-value="{{ 'car_catalog.invalid'|trans }}"
+     data-car-catalog-error-value="{{ 'car_catalog.error'|trans }}"
+     data-car-catalog-success-value="{{ 'car_catalog.success'|trans }}">
+    <details data-car-catalog-target="panel">
+        <summary class="btn btn-outline-secondary w-100 text-start">{{ 'car_catalog.open'|trans }}</summary>
+        <div class="border rounded p-3 mt-2">
+            <p class="small text-muted">{{ 'car_catalog.help'|trans }}</p>
+            <div class="mb-3">
+                <label for="catalog-brand" class="form-label">{{ 'car_catalog.brand'|trans }}</label>
+                <input id="catalog-brand" type="text" class="form-control" maxlength="255"
+                       list="catalog-brands" autocomplete="off" data-car-catalog-target="brand"
+                       data-action="keydown.enter->car-catalog#save:prevent">
+                <datalist id="catalog-brands" data-car-catalog-target="brands">
+                    {% for group in form.model.vars.choices %}
+                        {% if group.choices is defined %}
+                            <option value="{{ group.label }}"></option>
+                        {% endif %}
+                    {% endfor %}
+                </datalist>
+            </div>
+            <div class="mb-3">
+                <label for="catalog-model" class="form-label">{{ 'car_catalog.model'|trans }}</label>
+                <input id="catalog-model" type="text" class="form-control" maxlength="255" autocomplete="off"
+                       data-car-catalog-target="model" data-action="keydown.enter->car-catalog#save:prevent">
+            </div>
+            <button type="button" class="btn btn-primary w-100" data-car-catalog-target="button"
+                    data-action="car-catalog#save">{{ 'car_catalog.save'|trans }}</button>
+        </div>
+    </details>
+    <p class="small mt-2 mb-0" role="status" aria-live="polite" data-car-catalog-target="status"></p>
+</div>
