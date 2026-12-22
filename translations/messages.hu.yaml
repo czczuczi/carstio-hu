@@ -1,0 +1,923 @@
+# Application
+app:
+    name: "Carstio"
+
+# Navigation
+nav:
+    toggle_menu: "Menü megnyitása vagy bezárása"
+    dashboard: "Áttekintés"
+    clients: "Ügyfelek"
+    cars: "Járművek"
+    companies: "Cégek"
+    offers: "Árajánlatok"
+    work_orders: "Munkalapok"
+    parts: "Alkatrészek"
+    payments: "Fizetések"
+    statistics: "Statisztika"
+    settings: "Beállítások"
+    users: "Felhasználók"
+    logout: "Kijelentkezés"
+    section:
+        main: "Főmenü"
+        workshop: "Műhely"
+        system: "Rendszer"
+
+# Login
+login:
+    title: "Bejelentkezés"
+    heading: "Üdvözöljük!"
+    subtitle: "Jelentkezzen be a műhely eléréséhez."
+    email: "E-mail-cím"
+    email_placeholder: "you@example.com"
+    password: "Jelszó"
+    password_placeholder: "Az Ön jelszava"
+    submit: "Bejelentkezés"
+
+# Forgotten password (pages before login)
+password_reset:
+    link: "Elfelejtette a jelszavát?"
+    request:
+        title: "Jelszó visszaállítása"
+        heading: "Elfelejtette a jelszavát?"
+        subtitle: "Adja meg a fiókjához tartozó e-mail-címet, és küldünk egy hivatkozást az új jelszó beállításához."
+        email: "E-mail-cím"
+        submit: "Hivatkozás küldése"
+        back_to_login: "Vissza a bejelentkezéshez"
+        unavailable: "Az e-mailes jelszó-visszaállítás nincs beállítva. Kérje a rendszergazdát, hogy állítson be új jelszót."
+        too_many: "Túl sok próbálkozás. Próbálja újra később."
+    sent:
+        heading: "Ellenőrizze a postafiókját"
+        text: "Ha az e-mail-címhez aktív fiók tartozik, elküldtük az új jelszó beállításához szükséges hivatkozást. A hivatkozás %minutes% percig érvényes."
+        hint: "Nem érkezett meg? Ellenőrizze a levélszemét mappát, vagy kérjen új jelszót a rendszergazdától."
+    confirm:
+        heading: "Új jelszó beállítása"
+        password: "Új jelszó"
+        password_repeat: "Új jelszó ismét"
+        submit: "Új jelszó mentése"
+
+# Locale / language switcher
+locale:
+    switcher:
+        label: "Nyelv"
+    code:
+        en: "EN"
+        bg: "BG"
+        de: "DE"
+        es: "ES"
+        fr: "FR"
+        hu: HU
+
+# Global header search
+search:
+    placeholder: "Ügyfelek, járművek, cégek keresése…"
+    loading: "Keresés…"
+    empty: "Nincs találat"
+    error: "A keresés sikertelen. Próbálja újra."
+    group:
+        clients: "Ügyfelek"
+        cars: "Járművek"
+        companies: "Cégek"
+
+# Dashboard
+dashboard:
+    title: "Áttekintés"
+    heading: "Áttekintés"
+    subtitle: "A műhely tevékenységének áttekintése."
+    stat:
+        open_work_orders: "Nyitott munkalapok"
+        completed_today: "Ma elkészült munkák"
+        total_clients: "Ügyfelek száma"
+        total_cars: "Járművek száma"
+    calendar:
+        title: "Előjegyzett munkák"
+        no_scheduled: "Még nincsenek előjegyzett munkák."
+
+# Common labels
+label:
+    actions: "Műveletek"
+    status: "Állapot"
+    yes: "Igen"
+    no: "Nem"
+
+# Common actions
+action:
+    close: "Bezárás"
+    save: "Mentés"
+    cancel: "Mégse"
+    delete: "Törlés"
+    edit: "Szerkesztés"
+    search: "Keresés"
+    apply: "Alkalmazás"
+    view: "Megtekintés"
+    add: "Hozzáadás"
+    more: "Továbbiak"
+    new: "Új"
+
+# UI strings consumed by JavaScript / Stimulus controllers.
+# Surfaced through data-* attributes on <body> in templates/base.html.twig.
+js:
+    button:
+        now: "Most"
+        today: "Ma"
+    action:
+        remove: "Eltávolítás"
+
+# Confirmation
+confirm:
+    delete: "Biztosan törli ezt a bejegyzést?"
+
+# Flash messages
+flash:
+    password_reset:
+        done: "A jelszó módosítva. Most már bejelentkezhet az új jelszóval."
+        invalid_link: "Ez a hivatkozás már nem használható. A hivatkozások egy óra után lejárnak, és csak egyszer használhatók. Itt kérhet újat."
+    delete:
+        restricted: "A bejegyzés nem törölhető, mert más bejegyzések még hivatkoznak rá."
+    client:
+        created: "Az ügyfél rögzítve."
+        updated: "Az ügyfél adatai frissítve."
+        deleted: "Az ügyfél törölve."
+    car:
+        created: "A jármű rögzítve."
+        updated: "A jármű adatai frissítve."
+        deleted: "A jármű törölve."
+    company:
+        created: "A cég rögzítve."
+        updated: "A cég adatai frissítve."
+        deleted: "A cég törölve."
+    part:
+        created: "Az alkatrész rögzítve."
+        updated: "Az alkatrész adatai frissítve."
+        deleted: "Az alkatrész törölve."
+    work_order:
+        created: "A munkalap létrehozva."
+        updated: "A munkalap frissítve."
+        deleted: "A munkalap törölve."
+        status_updated: "A munkalap állapota frissítve."
+        email_sent: "A munkalap e-mailben elküldve."
+    offer:
+        created: "Az árajánlat létrehozva."
+        updated: "Az árajánlat frissítve."
+        deleted: "Az árajánlat törölve."
+        status_updated: "Az árajánlat állapota frissítve."
+        converted: "Az árajánlatból munkalap készült."
+        convert_not_allowed: "Csak elfogadott árajánlatból készíthető munkalap."
+        locked: "A munkalappá alakított árajánlat nem módosítható."
+        email_sent: "Az árajánlat e-mailben elküldve."
+    email:
+        client_missing_address: "Az ügyfélnek nincs megadva e-mail-címe."
+        smtp_incomplete: "Az e-mail-beállítások hiányosak. Először állítsa be az SMTP-kapcsolatot."
+        send_failed: "Az e-mail küldése sikertelen. Ellenőrizze az SMTP-beállításokat, majd próbálja újra."
+    payment:
+        created: "A fizetés rögzítve."
+        deleted: "A fizetés törölve."
+    user:
+        created: "A felhasználó létrehozva."
+        updated: "A felhasználó adatai frissítve."
+        deactivated: "A felhasználó inaktiválva."
+        activated: "A felhasználó aktiválva."
+    attachment:
+        uploaded: "A melléklet feltöltve."
+        deleted: "A melléklet törölve."
+        upload_failed: "A melléklet feltöltése sikertelen."
+        not_found: "A melléklet nem található."
+    settings:
+        company:
+            saved: "A cégbeállítások mentve."
+            logo_removed: "A céglogó eltávolítva."
+        regional:
+            saved: "A területi beállítások mentve."
+        currency_tax:
+            saved: "A pénznem- és adóbeállítások mentve."
+        documents:
+            saved: "A dokumentumbeállítások mentve."
+        email:
+            saved: "Az e-mail-beállítások mentve."
+
+# Clients
+client:
+    index:
+        title: "Ügyfelek"
+        heading: "Ügyfelek"
+        empty: "Még nincsenek ügyfelek. Rögzítse az első ügyfelet."
+        empty_title: "Még nincsenek ügyfelek"
+    new:
+        title: "Új ügyfél"
+    edit:
+        title: "Ügyfél szerkesztése"
+    show:
+        details: "Ügyfél adatai"
+        cars: "Járművek"
+        no_cars: "Az ügyfélhez még nincs jármű rögzítve."
+        companies: "Cégek"
+        no_companies: "Az ügyfélhez még nincs cég rögzítve."
+        work_orders: "Kapcsolódó munkalapok"
+        work_orders_recent_note: "A legutóbbi legfeljebb 10 bejegyzés, a legújabb elöl."
+        no_work_orders: "Az ügyfélhez még nincs munkalap."
+        offers: "Kapcsolódó árajánlatok"
+        offers_recent_note: "A legutóbbi legfeljebb 10 bejegyzés, a legújabb elöl."
+        no_offers: "Az ügyfélhez még nincs árajánlat."
+        action:
+            view_work_order: "Munkalap megtekintése"
+            view_offer: "Árajánlat megtekintése"
+    action:
+        new: "Új ügyfél"
+    field:
+        name: "Név"
+        phone: "Telefonszám"
+        email: "E-mail"
+        notes: "Megjegyzések"
+        cars: "Járművek"
+
+# Cars
+car:
+    index:
+        title: "Járművek"
+        heading: "Járművek"
+        empty: "Még nincsenek járművek. Rögzítse az első járművet."
+        empty_title: "Még nincsenek járművek"
+    new:
+        title: "Új jármű"
+    edit:
+        title: "Jármű szerkesztése"
+    show:
+        details: "Jármű adatai"
+        service_history: "Szervizelőzmények"
+        no_service_history: "Ehhez a járműhöz még nincs munkalap."
+        latest_mileage: "Legutóbbi rögzített óraállás"
+        mileage_not_recorded: "Nincs rögzített óraállás"
+    action:
+        new: "Új jármű"
+    field:
+        model: "Modell"
+        client: "Ügyfél"
+        client_placeholder: "Ügyfél kiválasztása…"
+        model_placeholder: "Modell kiválasztása…"
+        vin: "Alvázszám (VIN)"
+        license_plate: "Rendszám"
+
+# Companies
+company:
+    index:
+        title: "Cégek"
+        heading: "Cégek"
+        empty: "Még nincsenek cégek."
+        empty_title: "Még nincsenek cégek"
+    new:
+        title: "Új cég"
+    edit:
+        title: "Cég szerkesztése"
+    show:
+        details: "Cég adatai"
+    action:
+        new: "Új cég"
+    field:
+        name: "Név"
+        client: "Ügyfél"
+        client_placeholder: "Ügyfél kiválasztása…"
+        city: "Település"
+        address: "Cím"
+        identifier: "Cégazonosító"
+        vat_identifier: "Adószám"
+        vat_registered: "Áfaalany"
+
+# Parts
+part:
+    index:
+        title: "Alkatrészek"
+        heading: "Alkatrészek"
+        empty: "Még nincsenek alkatrészek. Rögzítse az első alkatrészt."
+        empty_title: "Még nincsenek alkatrészek"
+    new:
+        title: "Új alkatrész"
+    edit:
+        title: "Alkatrész szerkesztése"
+    show:
+        details: "Alkatrész adatai"
+        pricing: "Árak"
+    action:
+        new: "Új alkatrész"
+    status:
+        active: "Aktív"
+        inactive: "Inaktív"
+    field:
+        name: "Név"
+        sku: "Belső cikkszám (SKU)"
+        part_number: "Gyári cikkszám"
+        brand: "Márka"
+        cost_price: "Beszerzési ár"
+        sell_price: "Eladási ár"
+        unit_profit: "Egységnyi nyereség"
+        unit_margin: "Egységnyi árrés"
+        notes: "Megjegyzések"
+        is_active: "Aktív"
+    help:
+        sku_optional: "Nem kötelező. Ha a műhely nem használ belső cikkszámokat, hagyja üresen."
+        part_number_optional: "Nem kötelező. A gyártói vagy katalógusszám, ha van."
+
+# Work Orders
+work_order:
+    index:
+        title: "Munkalapok"
+        heading: "Munkalapok"
+        empty: "Még nincsenek munkalapok. Hozza létre az elsőt."
+        empty_title: "Még nincsenek munkalapok"
+    new:
+        title: "Új munkalap"
+    edit:
+        title: "Munkalap szerkesztése"
+        tab:
+            details: "Részletek"
+            labor: "Munkadíj"
+            parts: "Alkatrészek és egyéb tételek"
+            payments: "Fizetések"
+        add_labor: "Munkadíjtétel hozzáadása"
+        add_part: "Alkatrésztétel hozzáadása"
+    show:
+        details: "Részletek"
+        items: "Tételek"
+        no_items: "A munkalapon még nincsenek tételek."
+        totals: "Összesítés"
+        payments: "Fizetések"
+        no_payments: "Még nincs rögzített fizetés."
+        change_status: "Állapot módosítása"
+    payments:
+        add: "Fizetés hozzáadása"
+        paid_amount: "Fizetett összeg"
+        remaining: "Fennmaradó összeg"
+        status: "Fizetési állapot"
+        empty: "Még nincs rögzített fizetés."
+        view: "Fizetés megtekintése"
+    filter:
+        all_statuses: "Összes állapot"
+    action:
+        new: "Új munkalap"
+    status:
+        draft: "Piszkozat"
+        open: "Nyitott"
+        in_progress: "Folyamatban"
+        waiting_parts: "Alkatrészre vár"
+        waiting_approval: "Jóváhagyásra vár"
+        completed: "Elkészült"
+        cancelled: "Törölve"
+        closed: "Lezárt"
+    field:
+        number: "Sorszám"
+        client: "Ügyfél"
+        client_placeholder: "Ügyfél kiválasztása…"
+        car: "Jármű"
+        car_placeholder: "Jármű kiválasztása…"
+        status: "Állapot"
+        source: "Forrás"
+        complaint: "Ügyfélpanasz"
+        diagnosis: "Hibamegállapítás"
+        notes: "Megjegyzések"
+        opened_at: "Megnyitva"
+        scheduled_at: "Előjegyezve"
+        started_at: "Megkezdve"
+        completed_at: "Elkészült"
+        created_by: "Létrehozta"
+        total: "Összesen"
+        paid: "Fizetve"
+        subtotal_labor: "Munkadíj"
+        subtotal_parts: "Alkatrészek"
+        discount: "Kedvezmény"
+        tax: "Áfa"
+        payment_status: "Fizetési állapot"
+        odometer_reading: "Kilométeróra-állás"
+        mileage: "Futásteljesítmény"
+    help:
+        odometer_reading: "A jármű kilométeróra-állása a szervizelés időpontjában."
+
+# Work Order Items
+work_order_item:
+    field:
+        type: "Típus"
+        name: "Név"
+        quantity: "Menny."
+        unit_price: "Egységár"
+        cost_price: "Beszerzési ár"
+        discount: "Kedvezmény"
+        tax_rate: "Áfa %"
+        line_total: "Összesen"
+        part: "Alkatrész"
+        part_placeholder: "Alkatrész kiválasztása…"
+    help:
+        cost_price: "Csak belső használatra. Az alkatrész tényleges beszerzési ára, az ügyfél dokumentumán nem jelenik meg."
+    type:
+        labor: "Munkadíj"
+        part: "Alkatrész"
+        misc: "Egyéb"
+
+# Offers
+offer:
+    index:
+        title: "Árajánlatok"
+        heading: "Árajánlatok"
+        empty: "Még nincsenek árajánlatok. Hozza létre az elsőt."
+        empty_title: "Még nincsenek árajánlatok"
+    new:
+        title: "Új árajánlat"
+    edit:
+        title: "Árajánlat szerkesztése"
+        tab:
+            details: "Részletek"
+            labor: "Munkadíj"
+            parts: "Alkatrészek és egyéb tételek"
+        add_labor: "Munkadíjtétel hozzáadása"
+        add_part: "Alkatrésztétel hozzáadása"
+    show:
+        details: "Részletek"
+        items: "Tételek"
+        no_items: "Az árajánlaton még nincsenek tételek."
+        totals: "Összesítés"
+        change_status: "Állapot módosítása"
+    filter:
+        all_statuses: "Összes állapot"
+    action:
+        new: "Új árajánlat"
+        convert: "Munkalap készítése"
+    confirm:
+        convert: "Készít munkalapot ebből az árajánlatból?"
+    status:
+        draft: "Piszkozat"
+        sent: "Elküldve"
+        approved: "Elfogadva"
+        rejected: "Elutasítva"
+        expired: "Lejárt"
+        converted: "Munkalap készült"
+    field:
+        number: "Sorszám"
+        client: "Ügyfél"
+        client_placeholder: "Ügyfél kiválasztása…"
+        car: "Jármű"
+        car_placeholder: "Jármű kiválasztása…"
+        status: "Állapot"
+        title: "Megnevezés"
+        notes: "Megjegyzések"
+        valid_until: "Érvényesség vége"
+        created_at: "Létrehozva"
+        created_by: "Létrehozta"
+        converted_at: "Átalakítás időpontja"
+        work_order: "Munkalap"
+        total: "Összesen"
+        subtotal_labor: "Munkadíj"
+        subtotal_parts: "Alkatrészek"
+        discount: "Kedvezmény"
+        tax: "Áfa"
+
+# Offer Items
+offer_item:
+    field:
+        type: "Típus"
+        name: "Név"
+        quantity: "Menny."
+        unit_price: "Egységár"
+        cost_price: "Beszerzési ár"
+        discount: "Kedvezmény"
+        tax_rate: "Áfa %"
+        line_total: "Összesen"
+        part: "Alkatrész"
+        part_placeholder: "Alkatrész kiválasztása…"
+    help:
+        cost_price: "Csak belső használatra. Az alkatrész várható beszerzési ára, az ügyfél árajánlatán nem jelenik meg."
+    type:
+        labor: "Munkadíj"
+        part: "Alkatrész"
+        misc: "Egyéb"
+
+# Internal "Parts margin" card shared by offer + work order admin views
+parts_margin:
+    title: "Alkatrészárrés"
+    internal_only: "Csak belső használatra"
+    field:
+        revenue: "Alkatrészbevétel"
+        cost: "Alkatrészköltség"
+        profit: "Alkatrésznyereség"
+        margin: "Árrés"
+
+# Payments
+payment:
+    index:
+        title: "Fizetések"
+        heading: "Fizetések"
+        empty: "Még nincs rögzített fizetés."
+        empty_title: "Még nincsenek fizetések"
+    new:
+        title: "Fizetés rögzítése"
+    show:
+        title: "Fizetés adatai"
+        details: "Fizetés adatai"
+    action:
+        new: "Fizetés rögzítése"
+    field:
+        work_order: "Munkalap"
+        work_order_placeholder: "Munkalap kiválasztása…"
+        amount: "Összeg"
+        method: "Fizetési mód"
+        method_placeholder: "Fizetési mód kiválasztása…"
+        status: "Állapot"
+        paid_at: "Fizetés időpontja"
+        reference: "Hivatkozás"
+        note: "Megjegyzés"
+    method:
+        cash: "Készpénz"
+        card: "Bankkártya"
+        bank_transfer: "Banki átutalás"
+    status:
+        pending: "Függőben"
+        paid: "Fizetve"
+        partially_paid: "Részben fizetve"
+        refunded: "Visszatérítve"
+        void: "Érvénytelenítve"
+
+# Settings
+settings:
+    heading: "Beállítások"
+    section:
+        company:
+            title: "Cég"
+            description: "Hivatalos cégnév, adóazonosítók, elérhetőségek és logó."
+        regional:
+            title: "Területi beállítások"
+            description: "Az alkalmazás nyelve, időzónája és dátumformátumai."
+        currency_tax:
+            title: "Pénznem és áfa"
+            description: "Új dokumentumok alapértelmezett pénzneme és áfakulcsa."
+        documents:
+            title: "Dokumentumok"
+            description: "Sorszámelőtagok, árajánlatok érvényessége és láblécszöveg."
+        email:
+            title: "E-mail / SMTP"
+            description: "A kimenő levelezőszerver hozzáférési adatai. A küldés később kerül bevezetésre."
+        export:
+            title: "Adatexport"
+            description: "Töltse le a műhelyben rögzített adatokat megőrzésre vagy más rendszerben való felhasználásra."
+    company:
+        group:
+            identity: "Cégadatok"
+            contact: "Elérhetőség"
+            branding: "Arculat"
+        field:
+            name: "Cégnév"
+            company_id: "Cégazonosító"
+            vat_number: "Adószám"
+            address: "Cím"
+            city: "Település"
+            country: "Ország"
+            phone: "Telefonszám"
+            email: "E-mail"
+            website: "Weboldal"
+            logo: "Logó"
+        help:
+            identity: "A műhely neveként jelenik meg az árajánlatokon, munkalapokon és PDF-dokumentumokon."
+            logo: "PNG, JPG, WebP vagy SVG, legfeljebb 2 MB."
+        action:
+            remove_logo: "Logó eltávolítása"
+        confirm:
+            remove_logo: "Eltávolítja a jelenlegi logót?"
+        error:
+            email_invalid: "Adjon meg érvényes e-mail-címet."
+            website_invalid: "Adjon meg érvényes webcímet."
+            logo_too_large: "A logó túl nagy. A megengedett méret legfeljebb 2 MB."
+            logo_mime_type: "Csak PNG, JPG, WebP és SVG fájlok engedélyezettek."
+    regional:
+        group:
+            locale: "Nyelv és idő"
+        field:
+            locale: "Alapértelmezett nyelv"
+            timezone: "Időzóna"
+            date_format: "Dátumformátum"
+            time_format: "Időformátum"
+            mileage_unit: "Futásteljesítmény mértékegysége"
+        help:
+            intro: "A mindennapi munkához használt alapbeállítások. Igazítsa ezeket a műhely működési helyéhez."
+            locale: "A kezelőfelület alapértelmezett nyelve. A fordítások köre folyamatosan bővül."
+            timezone: "Az alkalmazásban megjelenített dátumok és időpontok időzónája."
+            mileage_unit: "Az új munkalapokon rögzített kilométeróra-állás alapértelmezett mértékegysége."
+            date_format: "A listákban és dokumentumfejlécekben használt PHP-dátumformátum, pl. Y. m. d., Y-m-d vagy d.m.Y."
+            time_format: "A dátumok mellett használt PHP-időformátum, pl. H:i."
+        timezone_group:
+            generic: "UTC és általános"
+        error:
+            timezone_invalid: "Adjon meg érvényes IANA-időzónát."
+            mileage_unit_invalid: "Válasszon támogatott mértékegységet."
+    currency:
+        field:
+            code: "Alapértelmezett pénznem"
+        help: "Az új árajánlatokhoz és munkalapokhoz használatos. A meglévő dokumentumok pénzneme nem változik."
+    currency_tax:
+        group:
+            defaults: "Pénznem és áfa alapbeállításai"
+        help:
+            intro: "Az újonnan létrehozott árajánlatokra és munkalapokra vonatkozik. A meglévő dokumentumok változatlanok maradnak."
+    tax:
+        field:
+            default_rate: "Alapértelmezett áfakulcs (%)"
+        help: "Nem kötelező. Ha a műhely nem áfaalany, hagyja üresen."
+        error:
+            must_be_positive: "Az alapértelmezett áfakulcs nem lehet negatív."
+            max: "Az alapértelmezett áfakulcs nem haladhatja meg a 100%-ot."
+    documents:
+        group:
+            numbering: "Sorszámelőtagok"
+            defaults: "Dokumentumok alapbeállításai"
+        field:
+            offer_prefix: "Árajánlat előtagja"
+            work_order_prefix: "Munkalap előtagja"
+            invoice_prefix: "Számla előtagja"
+            offer_validity: "Árajánlat alapértelmezett érvényessége (nap)"
+            footer: "Dokumentum lábléce"
+        help:
+            numbering: "Az előtagok a létrehozott dokumentumok sorszáma elé kerülnek, pl. OF-2026-0001."
+            offer_prefix: "Új árajánlatokhoz használatos, pl. OF."
+            work_order_prefix: "Új munkalapokhoz használatos, pl. WO."
+            invoice_prefix: "A számlázás bevezetése után a számlákhoz használatos."
+            offer_validity: "Az új árajánlatok alapértelmezett érvényességi dátumát adja meg. Nem kötelező."
+            footer: "Nem kötelező szöveg az árajánlatok, munkalapok és számlák alján."
+        error:
+            prefix_invalid: "Az előtagok csak betűket, számjegyeket, kötőjelet és aláhúzást tartalmazhatnak."
+            validity_positive: "Az árajánlat érvényességének pozitív számú napnak kell lennie."
+            validity_too_large: "Az árajánlat érvényességi ideje túl hosszú."
+            footer_too_long: "A lábléc szövege túl hosszú."
+    email:
+        group:
+            smtp: "SMTP-kapcsolat"
+            sender: "Feladó adatai"
+        field:
+            host: "SMTP-szerver"
+            port: "Port"
+            encryption: "Titkosítás"
+            username: "Felhasználónév"
+            password: "Jelszó"
+            from_email: "Feladó e-mail-címe"
+            from_name: "Feladó neve"
+        help:
+            intro: "A későbbi ügyféllevelekhez használt SMTP-hozzáférés. Az e-mail-küldés még nem aktív."
+            encryption: "Válassza ki a szolgáltató által előírt titkosítási módot."
+            password: "A meglévő jelszó megtartásához hagyja üresen. Az új jelszó titkosítva kerül tárolásra."
+        encryption:
+            none: "Nincs"
+            tls: "TLS"
+            ssl: "SSL"
+        password_stored: "Jelszó beállítva"
+        error:
+            port_invalid: "Az SMTP-port értéke 1 és 65535 közé essen."
+            from_email_invalid: "Adjon meg érvényes feladói e-mail-címet."
+
+# Statistics
+    export:
+        group:
+            contents: "Az export tartalma"
+            options: "Beállítások"
+        intro: "Egy ZIP-archívum, amely adattípusonként CSV-fájlt, a feltöltött fájlokat és egy magyarázó README-fájlt tartalmaz. A CSV táblázatkezelőben megnyitható és más alkalmazásokba importálható. Az adatok az Ön tulajdonában vannak, szabadon felhasználhatók."
+        column:
+            file: "Fájl"
+            contents: "Tartalom"
+            rows: "Sorok"
+        table:
+            clients: "Ügyfelek"
+            companies: "Az ügyfelek cégei"
+            cars: "Az ügyfelek járművei"
+            parts: "Alkatrész-katalógus"
+            offers: "Árajánlatok"
+            offer_items: "Árajánlatok tételei"
+            work_orders: "Munkalapok"
+            work_order_items: "Munkalapok tételei"
+            payments: "Fizetések"
+            users: "A műhely felhasználói jelszavak nélkül"
+            attachments: "A feltöltött fájlok listája"
+            files: "A feltöltött fájlok"
+        files_summary: "%count% fájl, %size%|%count% fájl, %size%"
+        not_included: "A beállításokat és jelszavakat az export nem tartalmazza."
+        field:
+            dialect: "CSV-fájlok formátuma"
+            include_files: "Feltöltött fájlok mellékelése (%count% fájl, %size%)|Feltöltött fájlok mellékelése (%count% fájl, %size%)"
+        dialect:
+            standard: "Vesszővel elválasztott oszlopok, tizedespont (1234.50) – más alkalmazásokba importáláshoz"
+            spreadsheet: "Pontosvesszővel elválasztott oszlopok, tizedesvessző (1234,50) – közvetlenül megnyitható a legtöbb európai nyelvre beállított Excelben vagy LibreOffice-ban"
+        help:
+            include_files: "Nélkülük az export kisebb és gyorsabb. A fájlok listáját mindkét esetben tartalmazza."
+            duration: "Sok feltöltött fájl esetén az archívum elkészítése hosszabb ideig tarthat. A letöltés automatikusan elindul."
+        action:
+            download: "Export letöltése"
+statistics:
+    title: "Statisztika"
+    heading: "Statisztika"
+    subtitle: "A bevételek, a munkalapok és a műhely teljesítményének áttekintése."
+    value:
+        not_available: "Nincs adat"
+    notice:
+        mixed_currencies: "Csak a következő pénznem jelenik meg: %currency%. A kiválasztott időszak dokumentumaiban további pénznemek is szerepelnek: %others%."
+    filter:
+        period_label: "Időszak"
+        from: "Kezdete"
+        to: "Vége"
+        preset:
+            today: "Ma"
+            this_week: "Ezen a héten"
+            this_month: "Ebben a hónapban"
+            last_month: "Előző hónap"
+            this_year: "Ebben az évben"
+            custom: "Egyéni időszak"
+    kpi:
+        total_revenue: "Összes bevétel"
+        paid_amount: "Fizetett összeg"
+        unpaid_amount: "Kifizetetlen összeg"
+        parts_revenue: "Alkatrészbevétel"
+        parts_profit: "Alkatrésznyereség"
+        parts_profit.no_cost_hint: "Ebben az időszakban nincs rögzített alkatrész-beszerzési ár."
+        completed_work_orders: "Elkészült munkalapok"
+        open_work_orders: "Nyitott munkalapok"
+        open_work_orders.hint: "A teljes időszakra vonatkozik, nem csak a kiválasztott időszakra."
+        offer_conversion: "Árajánlatok átalakítási aránya"
+        offer_conversion.hint: "A munkalappá alakított árajánlatok aránya az összes nem piszkozat állapotú árajánlat között."
+    chart:
+        revenue_over_time: "Bevétel alakulása"
+        work_orders_by_status: "Munkalapok állapot szerint"
+        offers_by_status: "Árajánlatok állapot szerint"
+        payments_by_method: "Fizetések fizetési mód szerint"
+    table:
+        top_clients: "Legnagyobb forgalmú ügyfelek"
+        mechanic_workload: "Szerelők leterheltsége"
+        mechanic_workload.note: "A munkalap létrehozója alapján."
+        top_profitable_parts: "Legjövedelmezőbb alkatrészek"
+        top_profitable_parts.note: "Csak belső használatra – az időszak munkalapjain szereplő alkatrészek nyeresége."
+    column:
+        client: "Ügyfél"
+        work_orders: "Munkalapok"
+        total_revenue: "Bevétel"
+        unpaid_amount: "Kifizetetlen"
+        mechanic: "Szerelő"
+        active: "Aktív"
+        completed_in_period: "Elkészült"
+        total_in_period: "Összesen"
+        part: "Alkatrész"
+        quantity: "Menny."
+        parts_revenue: "Bevétel"
+        parts_cost: "Költség"
+        parts_profit: "Nyereség"
+    empty:
+        chart: "A kiválasztott időszakra nincs adat."
+        top_clients_title: "Még nincs ügyfélbevétel"
+        top_clients: "A kiválasztott időszakban nincs kiszámlázott munkalap."
+        mechanics_title: "Ebben az időszakban nincs munkalap"
+        mechanics: "A leterheltség akkor jelenik meg, amikor a szerelők munkalapokat nyitnak vagy fejeznek be."
+        top_parts_title: "Még nincs eladott alkatrész"
+        top_parts: "Az alkatrésznyereség akkor jelenik meg, ha az időszak munkalapjaira alkatrésztételek kerülnek."
+
+# PDF documents
+pdf:
+    document: "Dokumentum"
+    action:
+        download: "PDF letöltése"
+    company:
+        unnamed: "Cég"
+        phone: "Telefonszám"
+        email: "E-mail"
+        company_id: "Cégazonosító"
+        vat_number: "Áfa"
+    offer:
+        title: "Árajánlat"
+        client: "Ügyfél"
+        vehicle: "Jármű"
+        details: "Részletek"
+    work_order:
+        title: "Munkalap"
+        client: "Ügyfél"
+        vehicle: "Jármű"
+        details: "Részletek"
+    items:
+        empty: "Nincsenek tételek."
+    footer:
+        generated_by: "Készült a Carstio ingyenes, nyílt forráskódú autószerviz-kezelő rendszerével."
+
+# Outgoing client emails
+email:
+    password_reset:
+        subject: "Új jelszó beállítása – %company%"
+        heading: "Új jelszó beállítása"
+        intro: "Valaki jelszó-visszaállítást kért a(z) %company% rendszerében lévő fiókjához. Ha Ön kérte, használja az alábbi hivatkozást."
+        action: "Új jelszó beállítása"
+        expiry: "A hivatkozás %minutes% percig érvényes, és egyszer használható."
+        ignore: "Ha nem Ön kérte, hagyja figyelmen kívül az üzenetet. A jelszava változatlan marad."
+        link_fallback: "Ha a gomb nem működik, másolja ezt a címet a böngészőjébe:"
+    action:
+        send: "Küldés e-mailben"
+    confirm:
+        send_offer: "Elküldi az árajánlatot erre az e-mail-címre: %email%?"
+        send_work_order: "Elküldi a munkalapot erre az e-mail-címre: %email%?"
+    error:
+        client_missing_address: "Az ügyfélhez nincs rögzítve e-mail-cím."
+    greeting: "Üdvözöljük, %name%!"
+    signoff: "Üdvözlettel,\n%company% csapata"
+    label:
+        offer_number: "Árajánlat száma"
+        work_order_number: "Munkalap száma"
+        client: "Ügyfél"
+        vehicle: "Jármű"
+        scheduled_at: "Előjegyezve"
+        valid_until: "Érvényesség vége"
+        total: "Összesen"
+        mileage: "Futásteljesítmény"
+    offer:
+        subject: "%company% – %number% számú árajánlat"
+        heading: "Árajánlat – %number%"
+        intro: "Mellékelten küldjük a(z) %company% által készített árajánlatot."
+        attachment_note: "Az árajánlat PDF-dokumentumként van csatolva."
+    work_order:
+        subject: "%company% – %number% számú munkalap"
+        heading: "Munkalap – %number%"
+        intro: "Mellékelten küldjük a(z) %company% munkalapjának összesítését."
+        attachment_note: "A munkalap PDF-dokumentumként van csatolva."
+    footer:
+        generated_by: "Készült a Carstio ingyenes, nyílt forráskódú autószerviz-kezelő rendszerével."
+
+# Attachments
+attachment:
+    section:
+        title: "Mellékletek"
+    action:
+        upload: "Melléklet feltöltése"
+        download: "Letöltés"
+        view: "Megtekintés"
+    field:
+        file: "Fájl"
+        category: "Kategória"
+        description: "Leírás"
+        size: "Méret"
+        uploaded_by: "Feltöltötte"
+        uploaded_at: "Feltöltés időpontja"
+    category:
+        photo: "Fénykép"
+        document: "Dokumentum"
+        diagnostic: "Diagnosztika"
+        before_repair: "Javítás előtt"
+        after_repair: "Javítás után"
+        receipt: "Nyugta"
+        other: "Egyéb"
+    empty: "Még nincs feltöltött melléklet."
+    error:
+        file_required: "Válassza ki a feltöltendő fájlt."
+        too_large: "A fájl túl nagy. A megengedett méret legfeljebb 10 MB."
+        mime_type: "Ez a fájltípus nem engedélyezett. Engedélyezett típusok: PDF, JPEG, PNG, WebP és MP4."
+        description_too_long: "A leírás túl hosszú."
+
+# User Management
+user:
+    index:
+        title: "Felhasználók"
+        heading: "Felhasználók"
+        empty: "Még nincsenek felhasználók."
+        empty_title: "Még nincsenek felhasználók"
+    new:
+        title: "Felhasználó hozzáadása"
+    edit:
+        title: "Felhasználó szerkesztése"
+    show:
+        details: "Felhasználó adatai"
+    action:
+        new: "Felhasználó hozzáadása"
+        deactivate: "Inaktiválás"
+        activate: "Aktiválás"
+    confirm:
+        deactivate: "Inaktiválja ezt a felhasználót? A továbbiakban nem tud bejelentkezni."
+    field:
+        email: "E-mail"
+        full_name: "Teljes név"
+        password: "Jelszó"
+        new_password: "Új jelszó"
+        role: "Szerepkör"
+        status: "Állapot"
+        active: "Aktív"
+        created_at: "Létrehozva"
+    help:
+        password_keep: "A jelenlegi jelszó megtartásához hagyja üresen."
+    role:
+        admin: "Rendszergazda"
+        mechanic: "Szerelő"
+    status:
+        active: "Aktív"
+        inactive: "Inaktív"
+    error:
+        email_required: "Adjon meg e-mail-címet."
+        email_invalid: "Adjon meg érvényes e-mail-címet."
+        email_taken: "Ezt az e-mail-címet már egy másik felhasználó használja."
+        full_name_required: "Adjon meg nevet."
+        password_required: "Adjon meg jelszót."
+        password_too_short: "A jelszónak legalább {{ limit }} karakterből kell állnia."
+        last_admin: "Az utolsó aktív rendszergazda nem távolítható el."
+        cannot_deactivate_self: "A saját fiókját nem inaktiválhatja."
+        account_inactive: "A fiókja inaktív. Forduljon a rendszergazdához."
+
+# Mileage / odometer (shared across work orders, cars, PDFs)
+mileage:
+    label: "Futásteljesítmény"
+    odometer_reading: "Kilométeróra-állás"
+    not_recorded: "Nincs rögzített óraállás"
+    unit:
+        km: "Kilométer"
+        mi: "Mérföld"
+    error:
+        invalid: "Érvénytelen futásteljesítmény."
+        negative: "A futásteljesítmény nem lehet negatív."
