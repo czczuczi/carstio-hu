@@ -74,9 +74,6 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Audit dependencies
-        run: composer audit
-
       - name: Lint container
         run: php bin/console lint:container
 
@@ -94,9 +91,6 @@ jobs:
 
       - name: Install importmap assets
         run: php bin/console importmap:install
-
-      - name: Audit importmap packages
-        run: php bin/console importmap:audit
 
       - name: Create test database and run migrations
         run: |
@@ -135,3 +129,28 @@ jobs:
           php bin/console lint:yaml config translations
           php bin/console cache:warmup
           php bin/console asset-map:compile
+
+  security:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, iconv, intl, mbstring, zip, pdo_mysql, pdo_pgsql, gd, sodium
+          coverage: none
+
+      # Keep the security check failing on advisories, independently of
+      # the functional test jobs so regressions are visible as well.
+      - name: Audit locked Composer dependencies
+        run: composer audit --locked
+
+      - name: Install dependencies for importmap audit
+        if: ${{ !cancelled() }}
+        id: install
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Audit importmap packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: php bin/console importmap:audit
