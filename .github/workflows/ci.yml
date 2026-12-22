@@ -17,14 +17,20 @@ jobs:
           # Default engine, matches compose.yaml.
           - name: MariaDB 11.4
             key: mariadb
+            version: "11.4"
             url: "mysql://root:root@127.0.0.1:3306/carstio?serverVersion=mariadb-11.4.0&charset=utf8mb4"
+          # Target environment for Hungarian native deployments.
+          - name: MariaDB 11.8
+            key: mariadb
+            version: "11.8"
+            url: "mysql://root:root@127.0.0.1:3306/carstio?serverVersion=mariadb-11.8.0&charset=utf8mb4"
           - name: PostgreSQL 16
             key: postgresql
             url: "postgresql://carstio:carstio@127.0.0.1:5432/carstio?serverVersion=16&charset=utf8"
 
     services:
       mariadb:
-        image: ${{ matrix.database.key == 'mariadb' && 'mariadb:11.4' || '' }}
+        image: ${{ matrix.database.key == 'mariadb' && format('mariadb:{0}', matrix.database.version) || '' }}
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: carstio
