@@ -86,6 +86,30 @@ class PdfTemplateTest extends KernelTestCase
         $this->assertStringContainsString('Work Order', $html);
     }
 
+    public function testHungarianOfferPdfRendersAccentedText(): void
+    {
+        self::bootKernel();
+        $this->resetCompanyProfile('Őrmező Autószerviz – Árvíztűrő tükörfúrógép');
+
+        $container = static::getContainer();
+        $offer = $container->get(OfferRepository::class)->findOneBy(['number' => 'OF-2026-0001']);
+        self::assertNotNull($offer);
+        $provider = $container->get(CompanyProfileProvider::class);
+        $context = [
+            'offer' => $offer,
+            'company' => $provider->getCompany(),
+            'logo_path' => null,
+        ];
+
+        $container->get(\Symfony\Component\Translation\LocaleSwitcher::class)->runWithLocale('hu', function () use ($container, $context): void {
+            $html = $container->get('twig')->render('pdf/offer.html.twig', $context);
+            self::assertStringContainsString('Árajánlat', $html);
+            self::assertStringContainsString('Őrmező Autószerviz', $html);
+            $pdf = $container->get(\App\Service\Pdf\PdfRenderer::class)->renderToString('pdf/offer.html.twig', $context);
+            self::assertStringStartsWith('%PDF-', $pdf);
+        });
+    }
+
     public function testOfferPdfTemplateRendersWithoutLogo(): void
     {
         self::bootKernel();

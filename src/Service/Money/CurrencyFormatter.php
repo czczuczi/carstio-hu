@@ -15,6 +15,16 @@ class CurrencyFormatter
 {
     public function format(string|float|int|null $amount, ?string $currencyCode): string
     {
+        if ($currencyCode === Currency::Huf->value) {
+            // Display only; preserve fractional amounts and calculation precision.
+            $number = number_format($this->toFloat($amount), 2, ',', ' ');
+            if (str_ends_with($number, ',00')) {
+                $number = substr($number, 0, -3);
+            }
+
+            return $number . ' Ft';
+        }
+
         $number = number_format($this->toFloat($amount), 2, '.', '');
         $suffix = $this->suffixFor($currencyCode);
 

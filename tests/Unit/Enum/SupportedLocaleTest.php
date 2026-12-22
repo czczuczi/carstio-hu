@@ -16,7 +16,7 @@ class SupportedLocaleTest extends TestCase
     {
         $values = SupportedLocale::values();
 
-        foreach (['en', 'bg', 'de', 'es', 'fr'] as $expected) {
+        foreach (['en', 'bg', 'de', 'es', 'fr', 'hu'] as $expected) {
             $this->assertContains($expected, $values, sprintf('Expected locale "%s" to be supported.', $expected));
         }
     }
@@ -39,5 +39,6 @@ class SupportedLocaleTest extends TestCase
         $this->assertSame('de', $choices['Deutsch']);
         $this->assertSame('es', $choices['Español']);
         $this->assertSame('fr', $choices['Français']);
+        $this->assertSame('hu', $choices['Magyar']);
     }
 }

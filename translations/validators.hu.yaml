@@ -1,0 +1,55 @@
+# Validation messages (validators domain).
+#
+# Symfony's Validator translates constraint messages through the
+# "validators" domain, NOT "messages". Every custom `message:` key
+# used in a constraint must therefore live in this catalogue.
+# Keep the wording in sync with any matching keys in messages.*.yaml.
+attachment:
+    error:
+        description_too_long: "A leírás túl hosszú."
+        file_required: "Válassza ki a feltöltendő fájlt."
+        mime_type: "Ez a fájltípus nem engedélyezett. Engedélyezett típusok: PDF, JPEG, PNG, WebP és MP4."
+        too_large: "A fájl túl nagy. A megengedett méret legfeljebb 10 MB."
+document:
+    error:
+        total_too_large: "A dokumentum végösszege túl nagy, ezért nem menthető."
+item:
+    error:
+        discount_exceeds_line: "A kedvezmény nem lehet nagyobb a tétel összegénél (mennyiség × egységár)."
+mileage:
+    error:
+        negative: "A futásteljesítmény nem lehet negatív."
+settings:
+    company:
+        error:
+            email_invalid: "Adjon meg érvényes e-mail-címet."
+            logo_mime_type: "Csak PNG, JPG, WebP és SVG fájlok engedélyezettek."
+            logo_too_large: "A logó túl nagy. A megengedett méret legfeljebb 2 MB."
+            website_invalid: "Adjon meg érvényes webcímet."
+    documents:
+        error:
+            footer_too_long: "A lábléc szövege túl hosszú."
+            prefix_invalid: "Az előtagok csak betűket, számjegyeket, kötőjelet és aláhúzást tartalmazhatnak."
+            validity_positive: "Az árajánlat érvényességének pozitív számú napnak kell lennie."
+            validity_too_large: "Az árajánlat érvényességi ideje túl hosszú."
+    email:
+        error:
+            from_email_invalid: "Adjon meg érvényes feladói e-mail-címet."
+            port_invalid: "Az SMTP-port értéke 1 és 65535 közé essen."
+    regional:
+        error:
+            mileage_unit_invalid: "Válasszon támogatott mértékegységet."
+            timezone_invalid: "Adjon meg érvényes IANA-időzónát."
+    tax:
+        error:
+            max: "Az alapértelmezett áfakulcs nem haladhatja meg a 100%-ot."
+            must_be_positive: "Az alapértelmezett áfakulcs nem lehet negatív."
+user:
+    error:
+        email_invalid: "Adjon meg érvényes e-mail-címet."
+        email_required: "Adjon meg e-mail-címet."
+        email_taken: "Ezt az e-mail-címet már egy másik felhasználó használja."
+        full_name_required: "Adjon meg nevet."
+        password_mismatch: "A két jelszó nem egyezik."
+        password_required: "Adjon meg jelszót."
+        password_too_short: "A jelszónak legalább {{ limit }} karakterből kell állnia."

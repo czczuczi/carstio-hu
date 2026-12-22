@@ -42,6 +42,19 @@ export default class extends Controller {
                     },
                     height: 'auto',
                     firstDay: 1,
+                    ...(document.documentElement.lang === 'hu' ? {
+                        locale: 'hu',
+                        locales: [{
+                            code: 'hu',
+                            week: { dow: 1, doy: 4 },
+                            direction: 'ltr',
+                            buttonText: { today: 'Ma', month: 'Hónap', week: 'Hét', day: 'Nap', list: 'Lista' },
+                            moreLinkText: (n) => '+ ' + n + ' további',
+                            noEventsText: 'Nincs előjegyzett munka',
+                            weekText: 'Hét',
+                            allDayText: 'Egész nap',
+                        }],
+                    } : {}),
                     nowIndicator: true,
                     navLinks: false,
                     dayMaxEventRows: 3,
@@ -74,7 +87,7 @@ export default class extends Controller {
         if (p.client) lines.push(p.client);
         if (p.vehicle) lines.push(p.vehicle);
         if (p.mechanic) lines.push(p.mechanic);
-        if (p.status) lines.push(p.status.replace(/_/g, ' '));
+        if (p.status) lines.push(document.documentElement.lang === 'hu' ? (p.statusLabel || p.status) : p.status.replace(/_/g, ' '));
         if (p.scheduledAt) lines.push(p.scheduledAt);
         return lines.join('\n');
     }

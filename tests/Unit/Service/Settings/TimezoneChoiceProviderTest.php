@@ -21,6 +21,7 @@ class TimezoneChoiceProviderTest extends TestCase
         }
 
         $this->assertContains('Europe/Sofia', $flat);
+        $this->assertContains('Europe/Budapest', $flat);
         $this->assertContains('Europe/Berlin', $flat);
         $this->assertContains('America/New_York', $flat);
         $this->assertContains('UTC', $flat);
@@ -56,6 +57,7 @@ class TimezoneChoiceProviderTest extends TestCase
         $provider = new TimezoneChoiceProvider();
 
         $this->assertTrue($provider->isValid('Europe/Sofia'));
+        $this->assertTrue($provider->isValid('Europe/Budapest'));
         $this->assertTrue($provider->isValid('UTC'));
     }
 

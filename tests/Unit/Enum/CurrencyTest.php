@@ -11,7 +11,7 @@ class CurrencyTest extends TestCase
     {
         $values = Currency::values();
 
-        foreach (['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY', 'CNY', 'PLN', 'RON'] as $expected) {
+        foreach (['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY', 'CNY', 'PLN', 'RON', 'HUF'] as $expected) {
             $this->assertContains($expected, $values, sprintf('Expected currency "%s" to be supported.', $expected));
         }
     }
@@ -36,5 +36,6 @@ class CurrencyTest extends TestCase
         $this->assertContains('RON', array_values($choices));
         $this->assertArrayHasKey('PLN (zł)', $choices);
         $this->assertArrayHasKey('RON (lei)', $choices);
+        $this->assertSame('HUF', $choices['HUF (Ft)']);
     }
 }

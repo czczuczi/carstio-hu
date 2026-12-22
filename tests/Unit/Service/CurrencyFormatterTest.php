@@ -94,6 +94,16 @@ class CurrencyFormatterTest extends TestCase
         $this->assertSame('10.50 €', $formatter->format(10.5, 'EUR'));
     }
 
+    public function testHungarianForintFormatting(): void
+    {
+        $formatter = new CurrencyFormatter();
+
+        $this->assertSame('25 000 Ft', $formatter->format('25000.00', 'HUF'));
+        $this->assertSame('25 000,50 Ft', $formatter->format('25000.50', 'HUF'));
+        $this->assertSame('-1 234,56 Ft', $formatter->format('-1234.56', 'HUF'));
+        $this->assertSame('0 Ft', $formatter->format(null, 'HUF'));
+    }
+
     public function testAlwaysRendersTwoDecimals(): void
     {
         $formatter = new CurrencyFormatter();

@@ -7,6 +7,7 @@ use App\Enum\WorkOrderStatus;
 use App\Service\Formatting\CarLabelFormatter;
 use App\Service\Formatting\DateFormatter;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class WorkOrderCalendarEventBuilder
 {
@@ -25,6 +26,7 @@ class WorkOrderCalendarEventBuilder
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly DateFormatter $dateFormatter,
         private readonly CarLabelFormatter $carLabelFormatter,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -76,6 +78,7 @@ class WorkOrderCalendarEventBuilder
                 'vehicle' => $vehicleLabel,
                 'mechanic' => $mechanicName,
                 'status' => $workOrder->getStatus()->value,
+                'statusLabel' => $this->translator->trans('work_order.status.' . $workOrder->getStatus()->value),
                 'scheduledAt' => $this->dateFormatter->formatDateTime($scheduledAt),
             ],
         ];

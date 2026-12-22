@@ -35,6 +35,18 @@ class LocaleControllerTest extends WebTestCase
         $this->assertStringContainsString('Se connecter', $crawler->filter('button.btn-primary')->text());
     }
 
+    public function testGuestCanSwitchToHungarian(): void
+    {
+        $client = static::createClient();
+        $this->switchLocale($client, 'hu');
+
+        $this->assertResponseRedirects('/login');
+        $this->assertSame('hu', $client->getRequest()->getSession()->get('_locale'));
+        $crawler = $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('Bejelentkezés', $crawler->filter('button.btn-primary')->text());
+    }
+
     public function testUnsupportedLocaleIsIgnored(): void
     {
         $client = static::createClient();

@@ -17,14 +17,20 @@ jobs:
           # Default engine, matches compose.yaml.
           - name: MariaDB 11.4
             key: mariadb
+            version: "11.4"
             url: "mysql://root:root@127.0.0.1:3306/carstio?serverVersion=mariadb-11.4.0&charset=utf8mb4"
+          # Target environment for Hungarian native deployments.
+          - name: MariaDB 11.8
+            key: mariadb
+            version: "11.8"
+            url: "mysql://root:root@127.0.0.1:3306/carstio?serverVersion=mariadb-11.8.0&charset=utf8mb4"
           - name: PostgreSQL 16
             key: postgresql
             url: "postgresql://carstio:carstio@127.0.0.1:5432/carstio?serverVersion=16&charset=utf8"
 
     services:
       mariadb:
-        image: ${{ matrix.database.key == 'mariadb' && 'mariadb:11.4' || '' }}
+        image: ${{ matrix.database.key == 'mariadb' && format('mariadb:{0}', matrix.database.version) || '' }}
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: carstio
@@ -68,9 +74,6 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Audit dependencies
-        run: composer audit
-
       - name: Lint container
         run: php bin/console lint:container
 
@@ -89,9 +92,6 @@ jobs:
       - name: Install importmap assets
         run: php bin/console importmap:install
 
-      - name: Audit importmap packages
-        run: php bin/console importmap:audit
-
       - name: Create test database and run migrations
         run: |
           php bin/console --env=test doctrine:database:create --if-not-exists
@@ -105,3 +105,52 @@ jobs:
 
       - name: Run test suite
         run: ./bin/phpunit
+
+  production:
+    name: Native production install (PHP 8.4, no dev dependencies)
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ci-production-smoke-test
+      DATABASE_URL: "mysql://root:root@127.0.0.1:3306/carstio?serverVersion=mariadb-11.8.0&charset=utf8mb4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, iconv, intl, mbstring, zip, pdo_mysql, gd, sodium
+          coverage: none
+      - name: Install production dependencies and run Composer scripts
+        run: composer install --no-dev --prefer-dist --no-progress --no-interaction
+      - name: Validate production container and compile assets
+        run: |
+          php bin/console lint:container
+          php bin/console lint:yaml config translations
+          php bin/console cache:warmup
+          php bin/console asset-map:compile
+
+  security:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, iconv, intl, mbstring, zip, pdo_mysql, pdo_pgsql, gd, sodium
+          coverage: none
+
+      # Keep the security check failing on advisories, independently of
+      # the functional test jobs so regressions are visible as well.
+      - name: Audit locked Composer dependencies
+        run: composer audit --locked
+
+      - name: Install dependencies for importmap audit
+        if: ${{ !cancelled() }}
+        id: install
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Audit importmap packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: php bin/console importmap:audit

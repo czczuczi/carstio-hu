@@ -81,7 +81,7 @@ class ValidationMessageTranslationTest extends WebTestCase
         $this->assertNotEmpty($keys, 'Expected to find custom constraint message keys in src/.');
 
         $translator = static::getContainer()->get('translator');
-        foreach (['en', 'bg', 'de', 'es', 'fr'] as $locale) {
+        foreach (['en', 'bg', 'de', 'es', 'fr', 'hu'] as $locale) {
             foreach (array_keys($keys) as $key) {
                 $this->assertNotSame(
                     $key,
