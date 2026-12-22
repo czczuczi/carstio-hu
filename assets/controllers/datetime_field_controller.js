@@ -51,7 +51,25 @@ export default class extends Controller {
             clickOpens: true,
             time_24hr: true,
             minuteIncrement: this.minuteIncrementValue,
-            locale: { firstDayOfWeek: 1 },
+            locale: document.documentElement.lang === 'hu' ? {
+                firstDayOfWeek: 1,
+                weekdays: {
+                    shorthand: ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'],
+                    longhand: ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'],
+                },
+                months: {
+                    shorthand: ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'],
+                    longhand: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
+                },
+                weekAbbreviation: 'Hét',
+                scrollTitle: 'Görgessen a módosításhoz',
+                toggleTitle: 'Kattintson a váltáshoz',
+                yearAriaLabel: 'Év',
+                monthAriaLabel: 'Hónap',
+                hourAriaLabel: 'Óra',
+                minuteAriaLabel: 'Perc',
+                time_24hr: true,
+            } : { firstDayOfWeek: 1 },
         };
 
         if (this.modeValue === 'date') {

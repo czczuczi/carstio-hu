@@ -16,6 +16,7 @@ enum SupportedLocale: string
     case De = 'de';
     case Es = 'es';
     case Fr = 'fr';
+    case Hu = 'hu';
 
     public const DEFAULT = self::En;
 
@@ -32,6 +33,7 @@ enum SupportedLocale: string
             self::De => 'Deutsch',
             self::Es => 'Español',
             self::Fr => 'Français',
+            self::Hu => 'Magyar',
         };
     }
 

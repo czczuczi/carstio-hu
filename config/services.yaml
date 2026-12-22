@@ -28,6 +28,7 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
+        exclude: '../src/DataFixtures/'
 
     App\Service\Settings\LogoUploader:
         arguments:
@@ -58,6 +59,13 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
+when@dev:
+    services:
+        App\DataFixtures\:
+            resource: '../src/DataFixtures/'
+            autowire: true
+            autoconfigure: true
+
 when@test:
     parameters:
         # Keep test uploads away from the dev storage root so a failing
@@ -66,6 +74,11 @@ when@test:
         app.export_work_dir: '%kernel.project_dir%/var/export_test'
 
     services:
+        App\DataFixtures\:
+            resource: '../src/DataFixtures/'
+            autowire: true
+            autoconfigure: true
+
         # Swap the real SMTP factory for a recording one so functional tests
         # can assert on the composed email without touching the network.
         App\Service\Email\SmtpMailerFactory:

@@ -26,6 +26,7 @@ enum Currency: string
     case Cny = 'CNY';
     case Pln = 'PLN';
     case Ron = 'RON';
+    case Huf = 'HUF';
 
     public const DEFAULT = self::Eur;
 
@@ -46,6 +47,7 @@ enum Currency: string
             self::Cny => 'CNY',
             self::Pln => 'zł',
             self::Ron => 'lei',
+            self::Huf => 'Ft',
         };
     }
 
