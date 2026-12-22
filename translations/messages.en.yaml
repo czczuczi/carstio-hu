@@ -920,3 +920,13 @@ mileage:
     error:
         invalid: Invalid mileage.
         negative: Mileage cannot be negative.
+
+car_catalog:
+    open: "+ Add a brand or model"
+    help: "Enter the brand and model names. Existing entries are reused. The shared catalogue is saved independently of the vehicle."
+    brand: "Car brand"
+    model: "Model"
+    save: "Add and select"
+    invalid: "Both names are required (maximum 255 characters each)."
+    error: "Could not save. Try again; if your session expired, sign in again."
+    success: "The model is available and selected."

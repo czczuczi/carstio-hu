@@ -13,7 +13,15 @@
         <div class="col-lg-8">
             <div class="section-card">
                 {{ form_start(form) }}
-                    <div class="form-section">{{ form_widget(form) }}</div>
+                    <div class="form-section">
+                        {{ form_errors(form) }}
+                        {{ form_row(form.client) }}
+                        {{ form_row(form.model) }}
+                        {% include 'car/_catalog.html.twig' with {form: form} only %}
+                        {{ form_row(form.vin) }}
+                        {{ form_row(form.licensePlate) }}
+                        {{ form_rest(form) }}
+                    </div>
                     <div class="form-footer">
                         <a href="{{ path('app_car_index') }}" class="btn btn-outline-secondary">{{ 'action.cancel'|trans }}</a>
                         <button type="submit" class="btn btn-primary">{{ icon.render('check') }}<span>{{ 'action.save'|trans }}</span></button>
