@@ -125,6 +125,19 @@ export default class extends Controller {
     }
 
     _buildMoneyFormatter(currencyCode) {
+        if (currencyCode === 'HUF') {
+            const formatter = new Intl.NumberFormat('hu-HU', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+            });
+            return (value) => {
+                const number = Number(value);
+                const formatted = formatter.format(number);
+                // Match the server: two decimals for fractional amounts.
+                const decimal = Math.round(Math.abs(number) * 100) % 100;
+                return (decimal !== 0 && decimal % 10 === 0 ? formatted + '0' : formatted) + ' Ft';
+            };
+        }
         try {
             const formatter = new Intl.NumberFormat(undefined, {
                 style: 'currency',

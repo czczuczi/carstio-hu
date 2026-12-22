@@ -105,3 +105,27 @@ jobs:
 
       - name: Run test suite
         run: ./bin/phpunit
+
+  production:
+    name: Native production install (PHP 8.4, no dev dependencies)
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ci-production-smoke-test
+      DATABASE_URL: "mysql://root:root@127.0.0.1:3306/carstio?serverVersion=mariadb-11.8.0&charset=utf8mb4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, iconv, intl, mbstring, zip, pdo_mysql, gd, sodium
+          coverage: none
+      - name: Install production dependencies and run Composer scripts
+        run: composer install --no-dev --prefer-dist --no-progress --no-interaction
+      - name: Validate production container and compile assets
+        run: |
+          php bin/console lint:container
+          php bin/console lint:yaml config translations
+          php bin/console cache:warmup
+          php bin/console asset-map:compile

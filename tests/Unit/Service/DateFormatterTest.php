@@ -50,6 +50,18 @@ class DateFormatterTest extends TestCase
         $this->assertSame('2026-01-16 00:30', $formatter->formatDateTime($value));
     }
 
+    public function testHungarianDateFormatAndBudapestTimezone(): void
+    {
+        $formatter = new DateFormatter($this->settings([
+            SettingsRegistry::SECTION_REGIONAL . '.' . SettingsRegistry::KEY_DATE_FORMAT => 'Y. m. d.',
+            SettingsRegistry::SECTION_REGIONAL . '.' . SettingsRegistry::KEY_TIME_FORMAT => 'H:i',
+            SettingsRegistry::SECTION_REGIONAL . '.' . SettingsRegistry::KEY_TIMEZONE => 'Europe/Budapest',
+        ]));
+
+        $this->assertSame('2026. 01. 16. 00:30', $formatter->formatDateTime(new \DateTimeImmutable('2026-01-15T23:30:00Z')));
+        $this->assertSame('2026. 07. 16. 00:30', $formatter->formatDateTime(new \DateTimeImmutable('2026-07-15T22:30:00Z')));
+    }
+
     public function testReturnsEmptyStringForNull(): void
     {
         $formatter = new DateFormatter($this->settings([]));
