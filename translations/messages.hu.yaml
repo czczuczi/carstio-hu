@@ -921,3 +921,13 @@ mileage:
     error:
         invalid: "Érvénytelen futásteljesítmény."
         negative: "A futásteljesítmény nem lehet negatív."
+
+car_catalog:
+    open: "+ Új márka vagy modell hozzáadása"
+    help: "Adja meg a márkát és a modell nevét. A meglévő bejegyzéseket a rendszer újra felhasználja. A mentés a közös járműtörzsbe történik, a jármű mentésétől függetlenül."
+    brand: "Autómárka"
+    model: "Modell"
+    save: "Hozzáadás és kiválasztás"
+    invalid: "Mindkét mező kitöltése kötelező (legfeljebb 255 karakter)."
+    error: "Nem sikerült a mentés. Próbálja újra; ha lejárt a munkamenet, jelentkezzen be ismét."
+    success: "A modell elérhető és ki van választva."
